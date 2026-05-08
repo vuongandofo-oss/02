@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曾琳儿 | 蚂蚁工作室副队长竞选</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+    </script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js">
+    </script>
+
+    <style>
+        :root {
+            --bg-deep: #050308;
+            --bg-card: rgba(18, 14, 24, 0.5);
+            --text-primary: #faf5f8;
+            --text-secondary: #c4b8c2;
+            --accent-rose: #ff5288;
+            --accent-rose-soft: #ff8db5;
+            --accent-gold: #e8b87a;
+            --accent-gold-soft: #f0cfa0;
+            --accent-warm: #f5c6a0;
+            --border-glass: rgba(255, 255, 255, 0.07);
+            --border-rose: rgba(255, 82, 136, 0.3);
+            --glow-rose: rgba(255, 82, 136, 0.15);
+            --glow-gold: rgba(232, 184, 122, 0.1);
+            --font-display: 'Playfair Display', 'Noto Sans SC', serif;
+            --font-body: 'Inter', 'Noto Sans SC', sans-serif;
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body,
+        html {
+            min-height: 100vh;
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: var(--bg-deep);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            cursor: none;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        ::selection {
+            background: rgba(255, 82, 136, 0.4);
+            color: #fff;
+        }
+
+        /* ==================== 自定义光标 ==================== */
+        .cursor-dot {
+            position: fixed;
+            width: 7px;
+            height: 7px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            transition: width 0.2s, height 0.2s, background 0.2s;
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid rgba(255, 130, 160, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.35s var(--ease-smooth), height 0.35s var(--ease-smooth), border-color 0.35s,
+                background 0.35s;
+        }
+        .cursor-ring.hovering {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 82, 136, 0.08);
+            border-color: rgba(255, 130, 160, 0.9);
+            border-width: 2px;
+        }
+        @media (max-width: 768px) {
+            .cursor-dot,
+            .cursor-ring {
+                display: none;
+            }
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* ==================== 背景 ==================== */
+        .bg-void {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: radial-gradient(ellipse 65% 50% at 50% 35%, #110d18 0%, #08050f 50%, #030106 100%);
+            pointer-events: none;
+        }
+        .bg-grain {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            opacity: 0.035;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+            background-size: 170px 170px;
+        }
+        .bg-glow-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            animation: orbDrift 18s ease-in-out infinite alternate;
+        }
+        .orb-rose {
+            width: 48vw;
+            height: 48vw;
+            background: rgba(255, 82, 136, 0.13);
+            top: -10%;
+            left: -6%;
+            animation-delay: 0s;
+        }
+        .orb-gold {
+            width: 36vw;
+            height: 36vw;
+            background: rgba(232, 184, 122, 0.09);
+            bottom: -8%;
+            right: -5%;
+            animation-delay: -7s;
+            animation-duration: 21s;
+        }
+        .orb-subtle {
+            width: 26vw;
+            height: 26vw;
+            background: rgba(170, 140, 160, 0.06);
+            top: 44%;
+            left: 52%;
+            animation-delay: -4s;
+            animation-duration: 19s;
+        }
+        @keyframes orbDrift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(40px, -30px) scale(1.16);
+            }
+            66% {
+                transform: translate(-22px, 18px) scale(0.9);
+            }
+            100% {
+                transform: translate(14px, 8px) scale(1.07);
+            }
+        }
+
+        /* Canvas粒子层 */
+        #particleCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        /* ==================== 导航指示器 ==================== */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .nav-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.28);
+            cursor: pointer;
+            transition: all 0.4s var(--ease-smooth);
+            position: relative;
+        }
+        .nav-dot::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+            transition: all 0.4s;
+        }
+        .nav-dot.active {
+            background: var(--accent-rose);
+            box-shadow: 0 0 16px rgba(255, 82, 136, 0.65);
+        }
+        .nav-dot.active::after {
+            border-color: rgba(255, 82, 136, 0.5);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%,
+            100% {
+                inset: -6px;
+                opacity: 0.4;
+            }
+            50% {
+                inset: -13px;
+                opacity: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-dots {
+                right: 8px;
+                gap: 8px;
+            }
+            .nav-dot {
+                width: 6px;
+                height: 6px;
+            }
+        }
+
+        /* ==================== 页面结构 ==================== */
+        .wrapper {
+            position: relative;
+            width: 100%;
+            z-index: 1;
+        }
+        .section {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4vw;
+        }
+        .section.hero-section {
+            min-height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            justify-content: center;
+            padding: 3vw;
+        }
+        .section.h-gallery-section {
+            padding: 0;
+            overflow: hidden;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            background: rgba(5, 3, 8, 0.95);
+        }
+
+        /* ==================== 玻璃面板 ==================== */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(36px);
+            -webkit-backdrop-filter: blur(36px);
+            border: 1px solid var(--border-glass);
+            border-radius: 26px;
+            box-shadow: 0 20px 56px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            padding: 3rem;
+            width: 86%;
+            max-width: 1150px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            transition: border-color 0.5s, box-shadow 0.5s;
+        }
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.13);
+            box-shadow: 0 26px 68px rgba(0, 0, 0, 0.5), 0 0 48px rgba(255, 82, 136, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+        .glass-panel.col {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .glass-panel.ctr {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+        }
+        .glass-panel.shimmer {
+            position: relative;
+            overflow: visible;
+        }
+        .glass-panel.shimmer::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(255, 82, 136, 0.45), transparent 38%, transparent 62%, rgba(232, 184, 122, 0.4));
+            z-index: -1;
+            animation: shimmerRotate 5s linear infinite;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+        .glass-panel.shimmer:hover::before {
+            opacity: 1;
+        }
+        @keyframes shimmerRotate {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+            100% {
+                filter: hue-rotate(25deg);
+            }
+        }
+
+        /* ==================== 排版 ==================== */
+        .eyebrow {
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5.5vw, 5.6rem);
+            font-weight: 800;
+            line-height: 1.03;
+            letter-spacing: -0.03em;
+            color: #fefafd;
+            margin-bottom: 6px;
+        }
+        h1 .hl {
+            background: linear-gradient(140deg, #ffb8d0 0%, #ff5288 40%, #e8b87a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+            font-weight: 700;
+            color: #f5eaf1;
+            margin-bottom: 14px;
+            letter-spacing: -0.02em;
+        }
+        h2 .num {
+            font-family: var(--font-body);
+            font-size: 0.62em;
+            font-weight: 500;
+            color: var(--accent-gold);
+            letter-spacing: 0.13em;
+            border: 1px solid rgba(232, 184, 122, 0.5);
+            padding: 4px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        h3 {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f0dde7;
+            margin-bottom: 5px;
+        }
+        p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            font-weight: 400;
+        }
+        .tag {
+            display: inline-block;
+            padding: 7px 17px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #e6cad6;
+            letter-spacing: 0.04em;
+            transition: all 0.36s;
+            cursor: pointer;
+        }
+        .tag:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.26);
+            box-shadow: 0 4px 20px rgba(200, 140, 160, 0.22);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== 数据大字 ==================== */
+        .data-block {
+            text-align: center;
+        }
+        .data-number {
+            font-family: var(--font-display);
+            font-size: clamp(3.8rem, 6.5vw, 6rem);
+            font-weight: 800;
+            background: linear-gradient(180deg, #fff6f9 0%, #e8b8ca 44%, #d4a080 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+        .data-label {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.07em;
+            margin-top: 3px;
+        }
+
+        /* ==================== 图片占位盒 ==================== */
+        .img-box {
+            background: rgba(18, 14, 24, 0.55);
+            border: 2px dashed rgba(255, 130, 160, 0.3);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.45s var(--ease-smooth);
+            flex-shrink: 0;
+        }
+        .img-box:hover {
+            border-style: solid;
+            border-color: rgba(255, 82, 136, 0.65);
+            transform: translateY(-5px);
+            box-shadow: 0 18px 44px rgba(255, 82, 136, 0.16);
+        }
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .img-box img[src]:not([src=""]) {
+            opacity: 1;
+        }
+        .img-box img[src]:not([src=""])~.img-hint {
+            display: none;
+        }
+        .img-hint {
+            color: rgba(255, 143, 175, 0.5);
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-align: center;
+            line-height: 1.6;
+            z-index: 1;
+            padding: 16px;
+            pointer-events: none;
+        }
+        .img-box.round {
+            border-radius: 50%;
+            border-style: solid;
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        .img-box.round img {
+            border-radius: 50%;
+        }
+        .img-box.round:hover {
+            border-color: rgba(255, 82, 136, 0.6);
+        }
+
+        /* 视差图片：尺寸略大于容器，通过GSAP移动实现视差 */
+        .img-box .parallax-img {
+            position: absolute;
+            top: -8%;
+            left: -8%;
+            width: 116%;
+            height: 116%;
+            object-fit: cover;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .img-box .parallax-img[src]:not([src=""]) {
+            opacity: 1;
+        }
+        .img-box .parallax-img[src]:not([src=""])~.img-hint {
+            display: none;
+        }
+
+        /* ==================== Bento栅格 ==================== */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 16px;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .bento-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .bento-wide {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+        .bento-tall {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+        .bento-card {
+            background: rgba(22, 18, 30, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s;
+        }
+        .bento-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(28, 22, 36, 0.6);
+        }
+
+        /* ==================== 横向画廊 ==================== */
+        .h-gallery-sticky-label {
+            position: absolute;
+            top: 8vh;
+            left: 4vw;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .h-gallery-track {
+            display: flex;
+            height: 65vh;
+            padding: 0 3vw;
+            gap: 2.5vw;
+            width: max-content;
+            align-items: center;
+        }
+        .gallery-card {
+            width: 420px;
+            height: 100%;
+            flex-shrink: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-card .img-box {
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+        }
+        @media (max-width: 768px) {
+            .gallery-card {
+                width: 280px;
+                height: 55vh;
+            }
+            .h-gallery-track {
+                height: 55vh;
+                gap: 4vw;
+            }
+        }
+
+        /* ==================== 3D倾斜卡片 ==================== */
+        .tilt-card {
+            perspective: 800px;
+        }
+        .tilt-card-inner {
+            transition: transform 0.5s var(--ease-smooth);
+            transform-style: preserve-3d;
+            width: 100%;
+            height: 100%;
+        }
+        .tilt-card:hover .tilt-card-inner {
+            transform: rotateY(-3deg) rotateX(2deg) translateZ(16px);
+        }
+
+        /* ==================== 动画系统 ==================== */
+        .gs-reveal {
+            opacity: 0;
+            transform: translateY(46px);
+            transition: opacity 0.85s var(--ease-smooth), transform 0.85s var(--ease-smooth);
+        }
+        .gs-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .dly-1 {
+            transition-delay: 0.05s;
+        }
+        .dly-2 {
+            transition-delay: 0.14s;
+        }
+        .dly-3 {
+            transition-delay: 0.24s;
+        }
+        .dly-4 {
+            transition-delay: 0.34s;
+        }
+        .dly-5 {
+            transition-delay: 0.44s;
+        }
+        .dly-6 {
+            transition-delay: 0.54s;
+        }
+
+        /* ==================== 滚动提示 ==================== */
+        .scroll-hint {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.35);
+            font-weight: 500;
+            font-size: 0.72rem;
+            letter-spacing: 0.11em;
+            animation: hintBounce 2.8s ease-in-out infinite;
+            z-index: 5;
+            pointer-events: none;
+        }
+        @keyframes hintBounce {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+                opacity: 0.35;
+            }
+            50% {
+                transform: translateX(-50%) translateY(-9px);
+                opacity: 0.85;
+            }
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 900px) {
+            .glass-panel {
+                flex-direction: column !important;
+                padding: 2rem;
+                width: 93%;
+                gap: 20px;
+                border-radius: 18px;
+            }
+            .bento-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 150px;
+                gap: 10px;
+            }
+            .bento-large {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+            .bento-wide {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            .bento-tall {
+                grid-column: span 1;
+                grid-row: span 2;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            .data-number {
+                font-size: 2.8rem;
+            }
+            .img-box.round {
+                width: 140px !important;
+                height: 140px !important;
+            }
+            .section {
+                padding: 5vw;
+            }
+            .section.h-gallery-section {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-void"></div>
+    <div class="bg-grain"></div>
+    <div class="bg-glow-orbs">
+        <div class="glow-orb orb-rose"></div>
+        <div class="glow-orb orb-gold"></div>
+        <div class="glow-orb orb-subtle"></div>
+    </div>
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <div class="nav-dots" id="navDots">
+        <div class="nav-dot active" data-target="hero"></div>
+        <div class="nav-dot" data-target="about"></div>
+        <div class="nav-dot" data-target="work"></div>
+        <div class="nav-dot" data-target="gallery"></div>
+        <div class="nav-dot" data-target="ip"></div>
+        <div class="nav-dot" data-target="ending"></div>
+    </div>
+
+    <div class="wrapper" id="mainWrapper">
+
+        <section class="section hero-section" id="hero">
+            <div class="img-box round gs-reveal" style="width:320px;height:320px;margin-bottom:24px;">
+                <img src="zipai.png" alt="主头像" class="parallax-img">
+                <div class="img-hint">📸 放入：<br>PPT第3页【流口水小人】<br>或第4页【Wink自拍】</div>
+            </div>
+            <h1 class="gs-reveal dly-1">曾<span class="hl">琳</span>儿</h1>
+            <p class="gs-reveal dly-2" style="font-size:1.3rem;color:#e6cad6;font-weight:600;letter-spacing:0.06em;">副队长竞选</p>
+            <p class="gs-reveal dly-3" style="color:var(--text-secondary);margin-top:2px;">艺术学院 动画1班 · 宣策组组长</p>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;" class="gs-reveal dly-4">
+                <span class="tag">🎯 INTJ</span>
+                <span class="tag">🌊 水象朋友</span>
+                <span class="tag">✨ 可I可E</span>
+            </div>
+            <div class="scroll-hint">向下滚动探索<br>↓</div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="glass-panel">
+                <div style="flex:1;min-width:260px;">
+                    <h2 class="gs-reveal"><span class="num">01</span>关于我 · 水象朋友</h2>
+                    <div class="gs-reveal dly-1" style="padding:20px;background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid rgba(255,255,255,0.05);margin-bottom:12px;">
+                        <h3 style="color:var(--accent-rose);">🧠 INTJ 六边形战士</h3>
+                        <p>常有J人属性大爆发，可I可E。规划+执行+领导+责任，多次担任项目负责人，分工细致有序。</p>
+                    </div>
+                    <div class="gs-reveal dly-2" style="padding:20px;background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid rgba(255,255,255,0.05);">
+                        <h3 style="color:var(--accent-gold);">🎨 全能感知触角</h3>
+                        <p>听歌、画画、摄影、剪辑、桌游、电脑游戏…无法放弃任何一种生活，跟谁都能搭上两句话！</p>
+                    </div>
+                </div>
+                <div class="img-box gs-reveal dly-3 tilt-card" style="flex:1;min-width:240px;height:420px;">
+                    <div class="tilt-card-inner" style="width:100%;height:100%;">
+                        <img src="mbti.png" alt="MBTI" class="parallax-img">
+                        <div class="img-hint">📸 放入：<br>PPT第4页【MBTI截图】<br>或第9页【手持无敌猫照片】</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="work">
+            <div class="glass-panel col shimmer" style="width:88%;">
+                <h2 class="gs-reveal" style="text-align:center;width:100%;"><span class="num">02</span>绝对的行动力</h2>
+                <div style="display:flex;gap:50px;width:100%;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+                    <div class="data-block gs-reveal dly-1">
+                        <div class="data-number counter" data-target="49">0</div>
+                        <div class="data-label">参与活动总数</div>
+                    </div>
+                    <div class="data-block gs-reveal dly-2">
+                        <div class="data-number counter" data-target="180">0</div>
+                        <div class="data-label">无间断护航时长 (h+)</div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;" class="gs-reveal dly-3">
+                    <span class="tag">📍 真一 · 24次</span>
+                    <span class="tag">📍 学活 · 20次</span>
+                    <span class="tag">📍 研活 · 2次</span>
+                </div>
+                <p class="gs-reveal dly-4" style="text-align:center;color:var(--text-secondary);margin-bottom:14px;">
+                    全类型场地设备底座，<strong style="color:#e8c8d8;">零失误</strong>是我的底线。
+                </p>
+                <div class="bento-grid gs-reveal dly-5" style="grid-auto-rows:170px;">
+                    <div class="img-box bento-large">
+                        <img src="work.png" alt="控场背影" class="parallax-img">
+                        <div class="img-hint">📸 PPT第9页：<br>【电脑后台控场背影照】</div>
+                    </div>
+                    <div class="img-box bento-wide">
+                        <img src="dapingmuzhiban.png" alt="值班照" class="parallax-img">
+                        <div class="img-hint">📸 PPT第9页：<br>【大屏幕前值班照】</div>
+                    </div>
+                    <div class="img-box bento-wide">
+                        <img src="shoulinazhehaibaoshipaitu.png" alt="海报实拍" class="parallax-img">
+                        <div class="img-hint">📸 PPT第10页：<br>【手里拿着海报实拍图】</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section h-gallery-section" id="gallery">
+            <div class="h-gallery-sticky-label gs-reveal">
+                <h2 style="margin-bottom:4px;"><span class="num">03</span>独立视觉输出</h2>
+                <p style="color:var(--text-secondary);max-width:300px;">独立完成招新海报、物料及蚂蚁工作室周边IP全套设计。</p>
+            </div>
+            <div class="h-gallery-track" id="galleryTrack">
+                <div class="gallery-card">
+                    <div class="img-box" style="width:100%;height:100%;border-radius:20px;">
+                        <img src="zhoaxin.png" alt="海报1" class="parallax-img">
+                        <div class="img-hint">📸 PPT第10页：<br>【蓝色麦克风海报】</div>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="img-box" style="width:100%;height:100%;border-radius:20px;">
+                        <img src="you.png" alt="海报2" class="parallax-img">
+                        <div class="img-hint">📸 PPT第10页：<br>【IT'S YOU 拿话筒蚂蚁海报】</div>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="img-box" style="width:100%;height:100%;border-radius:20px;">
+                        <img src="yellow.png" alt="涂鸦1" class="parallax-img">
+                        <div class="img-hint">📸 PPT第11页：<br>【黄色ANT STUDIO涂鸦】</div>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="img-box" style="width:100%;height:100%;border-radius:20px;">
+                        <img src="chengheisetuya.png" alt="涂鸦2" class="parallax-img">
+                        <div class="img-hint">📸 PPT第11页：<br>【橙黑色ANT STUDIO涂鸦】</div>
+                    </div>
+                </div>
+                <div class="gallery-card">
+                    <div class="img-box" style="width:100%;height:100%;border-radius:20px;">
+                        <img src="fennu.png" alt="插画" class="parallax-img">
+                        <div class="img-hint">📸 PPT第15页：<br>【愤怒画画的曾琳儿插画】</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="ip">
+            <div class="glass-panel col" style="width:88%;">
+                <h2 class="gs-reveal"><span class="num">04</span>周边IP设计 · 蚂蚁的具象化温度</h2>
+                <div class="bento-grid gs-reveal dly-1" style="grid-template-columns: repeat(3, 1fr); grid-auto-rows: 280px;">
+                    <div class="img-box">
+                        <img src="unomayi.png" alt="UNO蚂蚁" class="parallax-img">
+                        <div class="img-hint">📸 PPT第12/14页：<br>【UNO蚂蚁钥匙扣/插画】</div>
+                    </div>
+                    <div class="img-box">
+                        <img src="dasanmayi.png" alt="打伞蚂蚁" class="parallax-img">
+                        <div class="img-hint">📸 PPT第12/13页：<br>【打伞蚂蚁钥匙扣/插画】</div>
+                    </div>
+                    <div class="img-box bento-tall">
+                        <img src="yidabayaoshikouheheying.png" alt="钥匙扣合影" class="parallax-img">
+                        <div class="img-hint">📸 PPT第12页：<br>【一大把钥匙扣实拍合影】</div>
+                    </div>
+                </div>
+                <p class="gs-reveal dly-2" style="margin-top:10px;color:#c4a8b6;font-style:italic;text-align:center;width:100%;">
+                    "前路漫漫，希望未来能继续在蚂蚁工作室与大家一起并肩成长！"
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="ending" style="min-height:100vh;">
+            <div class="glass-panel ctr shimmer" style="width:70%;max-width:620px;background:rgba(16,12,22,0.7);">
+                <div class="img-box round gs-reveal" style="width:160px;height:160px;margin-bottom:16px;">
+                    <img src="bixin.png" alt="比心头像" class="parallax-img">
+                    <div class="img-hint">📸 PPT第16页：<br>【眼里有光/比心头像】</div>
+                </div>
+                <div style="display:flex;gap:14px;width:100%;flex-wrap:wrap;margin-bottom:22px;" class="gs-reveal dly-1">
+                    <div style="flex:1;min-width:130px;padding:16px;background:rgba(255,255,255,0.03);border-radius:14px;">
+                        <h3 style="color:var(--accent-rose);font-size:0.95rem;">📣 更有力</h3>
+                        <p style="font-size:0.8rem;">降维打击式招新，专业化运营公众号，打响全校品牌认知。</p>
+                    </div>
+                    <div style="flex:1;min-width:130px;padding:16px;background:rgba(255,255,255,0.03);border-radius:14px;">
+                        <h3 style="color:var(--accent-gold);font-size:0.95rem;">✅ 更靠谱</h3>
+                        <p style="font-size:0.8rem;">粉碎DDL拖延，让策划清晰可行，执行如丝般顺滑。</p>
+                    </div>
+                    <div style="flex:1;min-width:130px;padding:16px;background:rgba(255,255,255,0.03);border-radius:14px;">
+                        <h3 style="color:var(--accent-rose-soft);font-size:0.95rem;">🔥 更温暖</h3>
+                        <p style="font-size:0.8rem;">让团建更有趣，让每一次相聚都成为陪伴的具象化记忆。</p>
+                    </div>
+                </div>
+                    <p class="gs-reveal dly-2" style="font-size:1.2rem;color:#e8c8d8;margin-bottom:10px;text-align:center;">我们吞咽了太多意义，但其实……</p>
+                    <h1 class="gs-reveal dly-2" style="font-size:clamp(2rem,3.5vw,3rem);text-align:center;">"生命只需要<span class="hl">呼吸</span>"</h1>
+                <p class="gs-reveal dly-4" style="font-size:1.3rem;color:#f0dce6;font-weight:600;margin-top:12px;text-align:center;">
+                    祝各位在未来的道路上<br>都能收到独属自己的 <span style="color:var(--accent-gold);">鲜花与掌声</span>！🌷
+                </p>
+                <p class="gs-reveal dly-5" style="margin-top:16px;color:var(--text-secondary);font-size:0.78rem;">感谢聆听 · 曾琳儿 · 2026.05.10</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        (function() {
+            // ==================== 自定义光标 ====================
+            const cursorDot = document.getElementById('cursorDot');
+            const cursorRing = document.getElementById('cursorRing');
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let ringX = mouseX;
+            let ringY = mouseY;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+            document.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    mouseX = e.touches[0].clientX;
+                    mouseY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            function animateCursor() {
+                ringX += (mouseX - ringX) * 0.14;
+                ringY += (mouseY - ringY) * 0.14;
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+                cursorRing.style.left = ringX + 'px';
+                cursorRing.style.top = ringY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // 悬停可交互元素时光标放大
+            const hoverTargets = document.querySelectorAll(
+                '.img-box, .glass-panel, .nav-dot, .tag, .bento-card, .gallery-card, .tilt-card');
+            hoverTargets.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorRing.classList.add('hovering');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorRing.classList.remove('hovering');
+                });
+            });
+
+            // ==================== Canvas粒子背景（含连线） ====================
+            const particleCanvas = document.getElementById('particleCanvas');
+            const pCtx = particleCanvas.getContext('2d');
+            let particles = [];
+            const PARTICLE_COUNT = 90;
+            const CONNECTION_DIST = 130;
+
+            function initParticles() {
+                particleCanvas.width = window.innerWidth;
+                particleCanvas.height = window.innerHeight;
+                particles = [];
+                for (let i = 0; i < PARTICLE_COUNT; i++) {
+                    particles.push({
+                        x: Math.random() * particleCanvas.width,
+                        y: Math.random() * particleCanvas.height,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        r: Math.random() * 1.6 + 0.5,
+                        alpha: Math.random() * 0.45 + 0.15,
+                    });
+                }
+            }
+
+            function drawParticles() {
+                if (!pCtx || !particleCanvas) return;
+                pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+                // 更新位置
+                for (let p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < -20) p.x = particleCanvas.width + 20;
+                    if (p.x > particleCanvas.width + 20) p.x = -20;
+                    if (p.y < -20) p.y = particleCanvas.height + 20;
+                    if (p.y > particleCanvas.height + 20) p.y = -20;
+                }
+
+                // 绘制连线
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < CONNECTION_DIST) {
+                            const alpha = (1 - dist / CONNECTION_DIST) * 0.18;
+                            pCtx.strokeStyle = `rgba(255,160,190,${alpha})`;
+                            pCtx.lineWidth = 0.5;
+                            pCtx.beginPath();
+                            pCtx.moveTo(particles[i].x, particles[i].y);
+                            pCtx.lineTo(particles[j].x, particles[j].y);
+                            pCtx.stroke();
+                        }
+                    }
+                }
+
+                // 绘制粒子
+                for (let p of particles) {
+                    pCtx.fillStyle = `rgba(255,180,200,${p.alpha})`;
+                    pCtx.beginPath();
+                    pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    pCtx.fill();
+                }
+
+                requestAnimationFrame(drawParticles);
+            }
+
+            initParticles();
+            drawParticles();
+            window.addEventListener('resize', initParticles);
+
+            // ==================== Lenis 平滑滚动 ====================
+            const lenis = new Lenis({
+                duration: 1.3,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smooth: true,
+                smoothTouch: false,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // ==================== GSAP ScrollTrigger 注册 ====================
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 同步Lenis与ScrollTrigger
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+
+            // ==================== 全局浮现动画 ====================
+            const revealEls = document.querySelectorAll('.gs-reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            revealEls.forEach(el => revealObserver.observe(el));
+
+            // 初始可见元素立即触发
+            setTimeout(() => {
+                revealEls.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 200);
+
+            // ==================== 首屏Sticky效果 ====================
+            ScrollTrigger.create({
+                trigger: "#hero",
+                start: "top top",
+                end: "+=60%",
+                pin: true,
+                pinSpacing: false,
+                scrub: 0.8,
+                animation: gsap.to("#hero", {
+                    opacity: 0.35,
+                    scale: 0.92,
+                    ease: "none",
+                }),
+            });
+
+            // ==================== 数字递增动画 ====================
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 82%",
+                    once: true,
+                    onEnter: () => {
+                        const target = +counter.getAttribute('data-target');
+                        gsap.to(counter, {
+                            innerHTML: target,
+                            duration: 2.4,
+                            snap: { innerHTML: 1 },
+                            ease: "power3.out",
+                            onUpdate: function() {
+                                counter.textContent = Math.round(this.targets()[0]
+                                    .innerHTML);
+                            },
+                        });
+                    },
+                });
+            });
+
+            // ==================== 横向画廊滚动 ====================
+            const gallerySection = document.getElementById('gallery');
+            const galleryTrack = document.getElementById('galleryTrack');
+
+            if (gallerySection && galleryTrack) {
+                const galleryTween = gsap.to(galleryTrack, {
+                    x: () => -(galleryTrack.scrollWidth - window.innerWidth + window.innerWidth * 0.06),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: gallerySection,
+                        start: "center center",
+                        end: () => "+=" + galleryTrack.scrollWidth,
+                        pin: true,
+                        scrub: 1.2,
+                        invalidateOnRefresh: true,
+                    },
+                });
+            }
+
+            // ==================== 图片视差效果 ====================
+            const parallaxImgs = document.querySelectorAll('.parallax-img');
+            parallaxImgs.forEach(img => {
+                gsap.to(img, {
+                    yPercent: 15,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: img.closest('.img-box') || img.parentElement,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 1,
+                    },
+                });
+            });
+
+            // ==================== 导航点点击 ====================
+            const navDots = document.querySelectorAll('.nav-dot');
+            const sectionIds = ['hero', 'about', 'work', 'gallery', 'ip', 'ending'];
+
+            navDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const targetId = dot.getAttribute('data-target');
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl && lenis) {
+                        lenis.scrollTo(targetEl, {
+                            offset: 0,
+                            duration: 1.6,
+                            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                        });
+                    }
+                });
+            });
+
+            // 滚动时更新导航点
+            function updateNavDots() {
+                const scrollY = window.scrollY || lenis?.scroll || 0;
+                const vh = window.innerHeight;
+                let activeIndex = 0;
+
+                for (let i = sectionIds.length - 1; i >= 0; i--) {
+                    const el = document.getElementById(sectionIds[i]);
+                    if (el) {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top <= vh * 0.5) {
+                            activeIndex = i;
+                            break;
+                        }
+                    }
+                }
+
+                navDots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === activeIndex);
+                });
+            }
+
+            window.addEventListener('scroll', updateNavDots, { passive: true });
+            if (lenis) {
+                lenis.on('scroll', updateNavDots);
+            }
+            updateNavDots();
+
+            // ==================== 键盘导航 ====================
+            document.addEventListener('keydown', (e) => {
+                const currentScroll = lenis?.scroll || window.scrollY;
+                const vh = window.innerHeight;
+                if (e.key === 'ArrowDown' || e.key === 'j') {
+                    e.preventDefault();
+                    if (lenis) {
+                        lenis.scrollTo(currentScroll + vh * 0.85, { duration: 1.2, easing: (t) => Math.min(1, 1.001 -
+                                Math.pow(2, -10 * t)) });
+                    } else {
+                        window.scrollTo({ top: currentScroll + vh * 0.85, behavior: 'smooth' });
+                    }
+                } else if (e.key === 'ArrowUp' || e.key === 'k') {
+                    e.preventDefault();
+                    if (lenis) {
+                        lenis.scrollTo(currentScroll - vh * 0.85, { duration: 1.2, easing: (t) => Math.min(1, 1.001 -
+                                Math.pow(2, -10 * t)) });
+                    } else {
+                        window.scrollTo({ top: currentScroll - vh * 0.85, behavior: 'smooth' });
+                    }
+                }
+            });
+
+            console.log('✨ 曾琳儿 · 蚂蚁工作室副队长竞选 · 沉浸式个人网站已就绪 ✨');
+            console.log('   🖱️  导航方式：鼠标滚轮（Lenis平滑）/ 键盘上下键 / 右侧导航点');
+            console.log('   🎨 特效：Canvas粒子连线 + GSAP视差 + Lenis平滑滚动 + 横向画廊 + 自定义光标');
+
+        })();
+    </script>
+</body>
+</html>
